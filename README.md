@@ -6,6 +6,12 @@ Proyecto end-to-end de Data Science orientado a identificar clientes con mayor p
 
 El proyecto abarca desde la adquisición y preparación de los datos hasta la puesta en producción del modelo predictivo mediante una API REST y una aplicación interactiva desplegadas en la nube.
 
+## Indicadores del proyecto
+
+| Agentes de IA | Observaciones | ROC AUC (CV experimental) | Servicios cloud |
+|:---:|:---:|:---:|:---:|
+| **12** | **41.188** | **0,802** | **2** |
+
 ## Demo del proyecto
 
 - [Aplicación interactiva — Streamlit](https://lead-scoring-app-l0pk.onrender.com/)
@@ -57,26 +63,7 @@ Este enfoque permite estructurar el desarrollo más allá de la asistencia puntu
 | A11 | API Deployer | Desarrollo y preparación del despliegue de la API. |
 | A12 | Streamlit App Builder | Desarrollo de la interfaz de usuario y conexión con la API. |
 
-### Flujo de trabajo
-
-El diseño de los agentes se organiza en cuatro grandes bloques:
-
-**Adquisición y comprensión de datos**
-
-A01 → A02 → A03
-
-**Preparación de datos y modelización**
-
-A04 → A05 → A06 → A07
-
-**Preproducción e industrialización**
-
-A08 → A09
-
-**Despliegue**
-
-- Procesamiento batch: A10.
-- Inferencia online: A11 → A12.
+El flujo de trabajo conecta las distintas fases del desarrollo, desde la adquisición de datos hasta la preparación del modelo para producción. El diseño contempla dos vías de despliegue: procesamiento batch e inferencia online mediante API REST y Streamlit.
 
 ### Gestión del contexto entre agentes
 
@@ -191,7 +178,7 @@ La fase de modelización incluyó búsqueda de hiperparámetros mediante `Random
 
 Los resultados registrados durante la fase experimental muestran un rendimiento similar entre los principales modelos basados en árboles.
 
-Estas métricas corresponden a la validación cruzada de la fase analítica. No representan una evaluación independiente del artefacto final desplegado y deben interpretarse considerando las limitaciones del preprocesamiento aplicado antes de la validación cruzada.
+Estas métricas corresponden a la validación cruzada de la fase experimental. El ajuste del Target Encoder antes de la validación cruzada constituye un posible riesgo de data leakage, por lo que los resultados deben interpretarse como orientativos y no como una evaluación independiente del modelo desplegado.
 
 ## 6. Arquitectura de producción
 
@@ -199,36 +186,6 @@ La solución desplegada separa la interfaz de usuario, el servicio de inferencia
 
 <img width="1672" height="941" alt="Arquitectura de producción con Streamlit-2" src="https://github.com/user-attachments/assets/a52cdf80-0b3c-44af-92ea-94ab45a4f9b1" />
 
-
-**Streamlit — Frontend**
-
-Interfaz interactiva que permite introducir las características del cliente, realizar solicitudes a la API y visualizar el score de contratación.
-
-↓
-
-**FastAPI — Backend**
-
-Servicio REST encargado de recibir y validar los datos de entrada, ejecutar el pipeline predictivo y devolver el resultado en formato JSON.
-
-↓
-
-**Machine Learning Pipeline**
-
-Artefacto serializado que integra el procesamiento necesario para realizar la inferencia.
-
-### Componentes de la solución
-
-| Componente | Tecnología |
-|---|---|
-| Interfaz de usuario | Streamlit |
-| Visualización del scoring | Plotly |
-| API REST | FastAPI |
-| Validación de datos | Pydantic |
-| Servidor ASGI | Uvicorn |
-| Pipeline predictivo | Scikit-learn |
-| Comunicación | HTTP / JSON |
-| Infraestructura cloud | Render |
-| Control de versiones | Git y GitHub |
 
 ### Endpoints principales
 
@@ -240,30 +197,22 @@ Artefacto serializado que integra el procesamiento necesario para realizar la in
 
 La API admite solicitudes con múltiples registros, facilitando su integración con otras aplicaciones y sistemas de información.
 
-## 7. Deployment y validación funcional
+## 7. Deployment y aplicación interactiva
 
-La aplicación y la API están desplegadas como servicios independientes en Render, conectados a un repositorio privado de GitHub.
+La solución está desplegada en Render mediante dos servicios independientes: una API REST para la inferencia del modelo y una aplicación Streamlit para la interacción con el usuario.
 
-La validación funcional incluyó:
+La aplicación permite:
 
-- Comprobación del entorno Python y sus dependencias.
-- Carga del artefacto de Machine Learning.
-- Ejecución de inferencias mediante FastAPI.
-- Comunicación entre Streamlit y la API REST.
-- Despliegue de los servicios en la nube.
-- Comparación de resultados entre el entorno local y producción.
+- Configurar las características del cliente y los parámetros de la campaña comercial.
+- Obtener el score de contratación en tiempo real.
+- Clasificar las oportunidades comerciales en Cold Lead, Warm Lead y Hot Lead.
+- Visualizar e interpretar la propensión estimada a contratar.
 
-Para el registro de prueba utilizado, la API devolvió exactamente el mismo score de contratación en ambos entornos.
+<img width="1857" height="831" alt="Aplicación interactiva de Lead Scoring" src="https://github.com/user-attachments/assets/83a8793a-d498-4043-8452-4c3b0b33aea8" />
 
-<img width="1857" height="831" alt="image" src="https://github.com/user-attachments/assets/83a8793a-d498-4043-8452-4c3b0b33aea8" />
+Los umbrales de clasificación comercial tienen carácter orientativo.
 
-
-| Entorno | Score |
-|---|---:|
-| Local | 4,3073 % |
-| Render | 4,3073 % |
-
-Esta comprobación verifica la consistencia funcional de la inferencia para el registro evaluado.
+[Acceder a la aplicación de Lead Scoring](https://lead-scoring-app-l0pk.onrender.com/)
 
 ## 8. Stack tecnológico
 
@@ -299,14 +248,6 @@ FastAPI · Streamlit · Pydantic · Uvicorn · Render · Git · GitHub · Conda
 
 ## 10. Alcance del repositorio
 
-Este repositorio forma parte de mi portfolio profesional y tiene como objetivo documentar la metodología, arquitectura, tecnologías y resultados del proyecto.
+Este proyecto se ha desarrollado en el marco de un programa de formación especializada en Data Science, Machine Learning e Inteligencia Artificial que he completado, y se incorpora a mi portfolio profesional como muestra de las competencias adquiridas y aplicadas.
 
-El código fuente, las definiciones completas de los agentes, los datos y los artefactos de Machine Learning se mantienen en un repositorio privado.
-
-La aplicación desplegada está disponible públicamente como demostración funcional de la solución.
-
----
-
-**Jorge Arias — Data Science & Machine Learning**
-
-[Perfil de GitHub](https://github.com/jorgeariasm)
+Este repositorio documenta la metodología, arquitectura, tecnologías y resultados del proyecto, manteniendo el código fuente, las definiciones completas de los agentes de IA, los datos y los artefactos de Machine Learning en un repositorio privado.
